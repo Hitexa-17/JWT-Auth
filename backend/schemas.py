@@ -1,6 +1,11 @@
+
 from pydantic import BaseModel, EmailStr, Field
+
+
 class RefreshRequest(BaseModel):
     refresh_token: str
+
+
 class SignupRequest(BaseModel):
     name: str = Field(min_length=2, max_length=100)
     email: EmailStr
@@ -10,7 +15,7 @@ class SignupRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=128)
-
+    login_type: str = "user"
 
 class UserResponse(BaseModel):
     id: int
@@ -19,5 +24,24 @@ class UserResponse(BaseModel):
 
     model_config = {"from_attributes": True}
 
-    class RefreshRequest(BaseModel):
-        refresh_token: str
+
+class TaskCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    description: str | None = Field(default=None, max_length=1000)
+
+
+class TaskUpdate(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    description: str | None = Field(default=None, max_length=1000)
+
+
+class TaskResponse(BaseModel):
+    id: int
+    title: str
+    description: str | None
+    owner_id: int
+
+    model_config = {"from_attributes": True}
+
+
+

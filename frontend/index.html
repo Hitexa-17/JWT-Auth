@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JWT Auth | Login & Signup</title>
+    <title>Student Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Welcome 👋</h1>
+   <div class="container" id="loginContainer">
+        <h1>Welcome</h1>
         <p class="subtitle">Login or create your account</p>
 
         <div class="tabs">
@@ -16,12 +16,29 @@
             <button id="signupTab" type="button">Sign Up</button>
         </div>
 
-        <form id="loginForm">
-            <input id="loginEmail" type="email" placeholder="Email" required>
-            <input id="loginPassword" type="password"
-                   placeholder="Password" required>
-            <button type="submit">Login</button>
-        </form>
+
+<div class="login-role-selector">
+    <button type="button" id="userLoginTab" class="role-tab active">
+        👤 User Login
+    </button>
+    <button type="button" id="adminLoginTab" class="role-tab">
+        🔐 Admin Login
+    </button>
+</div>
+
+
+<form id="loginForm">
+    <input type="hidden" id="loginType" value="user">
+
+    <input id="loginEmail" type="email"
+           placeholder="Email address" required>
+
+    <input id="loginPassword" type="password"
+           placeholder="Password" required>
+
+    <button type="submit" id="loginButton">User Login</button>
+</form>
+
 
         <form id="signupForm" hidden>
             <input id="signupName" type="text" placeholder="Full name"
@@ -34,14 +51,179 @@
         </form>
 
         <p id="message" role="status"></p>
+</div>
+<div id="dashboard" class="dashboard" hidden>
+    <aside class="sidebar">
+        <h2 class="brand">Campus<span>Care</span></h2>
+        <p class="sidebar-label">MAIN MENU</p>
 
-        <div id="dashboard" hidden>
-            <h2>Your Dashboard 🎉</h2>
-            <p id="userDetails"></p>
-            <button id="logoutButton" type="button">Logout</button>
+       <button class="nav-item" data-page="dashboard">▦ Dashboard</button>
+<button class="nav-item" data-page="attendance">♙ Attendance</button>
+<button class="nav-item" data-page="workspace">Workspace</button>
+        <div class="sidebar-bottom">
+            <p>Student Management System</p>
+            <button id="logoutButton" class="logout-button" type="button">
+                ↪ Logout
+            </button>
         </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+<button id="menuToggle" class="menu-toggle" type="button"
+        aria-label="Toggle sidebar" aria-expanded="true">
+    ☰ Menu
+</button>
+
+        <header class="topbar">
+            <div>
+
+                <h1>Student Dashboard</h1>
+                <p class="muted">Welcome back! Here's your workspace.</p>
+            </div>
+            <div class="profile-chip">
+                <div class="avatar">U</div>
+                <span id="userDetails">Your Account</span>
+            </div>
+        </header>
+
+
+
+        <section class="summary-grid" id="dashboardSection">
+            <article class="summary-card sage">
+                <span class="card-icon">♙</span>
+                <p>Total Students</p>
+                <h2>--</h2>
+
+            </article>
+
+            <article class="summary-card blue">
+                <span class="card-icon">✓</span>
+                <p>Present Today</p>
+                <h2>--</h2>
+
+            </article>
+
+            <article class="summary-card peach">
+                <span class="card-icon">▤</span>
+                <p>Attendance Rate</p>
+                <h2>--</h2>
+                <small>Awaiting attendance data</small>
+            </article>
+        </section>
+
+        <section class="content-card" id="workspaceSection">
+            <div class="section-heading">
+                <div>
+                    <h2>Workspace</h2>
+                    <p class="muted">Manage your current tasks</p>
+                </div>
+                <span class="status-pill"></span>
+            </div>
+
+            <form id="taskForm" class="task-form">
+                <input id="taskTitle" type="text"
+                       placeholder="Task title" maxlength="200" required>
+
+                <input id="taskDescription" type="text"
+                       placeholder="Task description" maxlength="1000">
+
+                <button type="submit" id="taskSubmit" class="primary-button">
+                    + Add Task
+                </button>
+
+                <button type="button" id="cancelEdit"
+                        class="secondary-button" hidden>
+                    Cancel Edit
+                </button>
+            </form>
+            <p id="taskMessage" role="status"></p>
+            <ul id="taskList" class="task-list"></ul>
+        </section>
+        <section class="content-card" id="attendanceSection">
+    <h2>My Attendance</h2>
+
+    <button id="presentButton" type="button">
+        Mark Present
+    </button>
+
+    <button id="absentButton" type="button">
+        Mark Absent
+    </button>
+
+    <p id="attendanceMessage"></p>
+<div id="attendanceHistory"></div>
+
+</section>
+    </main>
+</div>
     </div>
 
+
+
+<div id="adminDashboard" class="dashboard admin-dashboard" hidden>
+    <aside class="sidebar admin-sidebar">
+        <h2 class="brand">Campus<span>Admin</span></h2>
+        <p class="sidebar-label">ADMINISTRATION</p>
+        <button class="nav-item active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav-item" data-page="users">♙ All Users</button>
+        <button class="nav-item" data-page="tasks">▤ All Tasks</button>
+        <button class="nav-item" data-page="audit">◷ Audit Logs</button>
+        <div class="sidebar-bottom">
+            <p>System Administrator</p>
+            <button id="adminLogoutButton" class="logout-button" type="button">
+                ↪ Logout
+            </button>
+        </div>
+    </aside>
+    <main class="dashboard-main">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">SYSTEM CONTROL CENTER</p>
+                <h1 id="adminPageTitle">Admin Dashboard</h1>
+                <p class="muted">Monitor users, records and system activity.</p>
+            </div>
+            <div class="profile-chip">
+                <div class="avatar">A</div>
+                <span id="adminDetails">Administrator</span>
+            </div>
+        </header>
+
+        <section id="adminOverview">
+            <div class="summary-grid">
+                <article class="summary-card sage">
+                    <span class="card-icon">♙</span>
+                    <p>Total Users</p>
+                    <h2 id="adminTotalUsers">--</h2>
+                    <small>Registered accounts</small>
+                </article>
+
+                <article class="summary-card blue">
+                    <span class="card-icon">▤</span>
+                    <p>Total Tasks</p>
+                    <h2 id="adminTotalTasks">--</h2>
+                    <small>System-wide records</small>
+                </article>
+
+                <article class="summary-card peach">
+                    <span class="card-icon">♻</span>
+                    <p>Deleted Records</p>
+                    <h2 id="adminDeletedTasks">--</h2>
+                    <small>Records awaiting recovery</small>
+                </article>
+            </div>
+        </section>
+
+        <section id="adminDataSection" class="content-card" hidden>
+            <h2 id="adminSectionTitle">Records</h2>
+            <p id="adminSectionMessage" role="status">
+            </p>
+            <div id="adminDataContent"></div>
+        </section>
+   </main>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
+

@@ -52,3 +52,5 @@ def verify_refresh_token(token: str) -> dict:
     if payload.get("type") != "refresh":
         raise jwt.InvalidTokenError("Not a refresh token")
     return payload
+
+
